@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A传媒 · 柔佛州主播孵化平台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+background:#0b0e17;
+background:linear-gradient(180deg, #0b0e17, #151823);
+color:#fff;
+padding-bottom:100px;
+overflow-x:hidden;
+}
+
+#particle{
+position:fixed;top:0;left:0;width:100%;height:100%;
+pointer-events:none;z-index:9999;
+}
+
+@keyframes fadeInUp {
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes float {
+  0%{transform:translateY(0px)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0px)}
+}
+@keyframes light {
+  0%{background-position:-300% 0} 100%{background-position:300% 0}
+}
+@keyframes particle {
+  0%{transform:translate(0,0) scale(0);opacity:1}
+  100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}
+}
+
+.container{max-width:420px;margin:auto;padding:0 16px}
+.head{
+text-align:center;padding:30px 0 10px;
+animation:fadeInUp 0.8s ease forwards,float 6s ease-in-out infinite;
+}
+.head h1{
+font-size:20px;
+background:linear-gradient(90deg,#ff4d73,#ffc166,#ff8da1,#ff4d73);
+background-size:300% 100%;
+animation:light 4s linear infinite;
+-webkit-background-clip:text;background-clip:text;color:transparent;
+margin-bottom:8px;
+line-height:1.4;
+}
+.head p{color:#ccc;font-size:14px;line-height:1.6}
+
+/* 顶部提示语 */
+.tip{
+text-align:center;
+color:#ffc166;
+font-size:14px;
+margin:10px 0 20px;
+line-height:1.7;
+}
+
+.accordion{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(6px);
+border-radius:18px;
+margin-bottom:14px;
+border:1px solid rgba(255,77,115,0.15);
+overflow:hidden;
+opacity:0;
+animation:fadeInUp 0.8s ease forwards;
+}
+.accordion:nth-child(1){animation-delay:0.1s}
+.accordion:nth-child(2){animation-delay:0.2s}
+.accordion:nth-child(3){animation-delay:0.3s}
+.accordion:nth-child(4){animation-delay:0.4s}
+.accordion:nth-child(5){animation-delay:0.5s}
+.accordion:nth-child(6){animation-delay:0.6s}
+
+.accordion-header{
+padding:22px;
+cursor:pointer;
+display:flex;justify-content:space-between;align-items:center;
+}
+.accordion-header h2{
+color:#ff4d73;font-size:17px;
+display:flex;align-items:center;gap:8px
+}
+.accordion-header::after{
+content:"+";color:#ff4d73;font-size:22px;font-weight:bold;
+transition:transform 0.3s;
+}
+.accordion.active .accordion-header::after{
+transform:rotate(45deg);
+}
+
+.accordion-body{
+max-height:0;overflow:hidden;transition:max-height 0.4s ease;
+padding:0 22px;
+}
+.accordion.active .accordion-body{
+max-height:1000px;padding-bottom:22px;
+}
+.accordion-body p{
+color:#eee;font-size:15px;line-height:1.7;margin-bottom:10px;
+}
+.accordion-body .en{
+color:#ccc;font-size:14px;
+}
+.accordion-body .ms{
+color:#bbb;font-size:14px;
+}
+.accordion-body .sep{
+margin:10px 0;
+}
+
+.bottom{
+text-align:center;color:#888;font-size:14px;
+padding:30px 20px;margin-top:20px;
+animation:fadeInUp 0.8s ease forwards;animation-delay:0.8s;opacity:0;
+}
+
+/* WhatsApp 按钮 */
+.apply-wrap{text-align:center;margin:30px 0 10px}
+.apply-btn{
+display:inline-flex;align-items:center;gap:10px;
+background:#25d366;color:#fff;
+padding:14px 30px;border-radius:50px;text-decoration:none;
+font-weight:bold;font-size:15px;
+box-shadow:0 8px 25px rgba(37,211,102,0.3);
+animation:fadeInUp 0.8s ease forwards,float 4s ease-in-out infinite;
+}
+.apply-btn img {
+width:20px;height:20px;
+}
+.apply-btn:hover{transform:scale(1.05)}
+
+.float-wa{
+position:fixed;bottom:20px;right:20px;width:60px;height:60px;
+background:#25d366;border-radius:50%;display:flex;
+align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:999;
+}
+.float-wa img{width:32px;height:32px}
+</style>
+</head>
+
+<body>
+<div id="particle"></div>
+
+<a class="float-wa" href="https://wa.me/601161067376" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174879.png" alt="WhatsApp">
+</a>
+
+<div class="head">
+<div class="container">
+<h1>A传媒 · 柔佛州专业TikTok直播平台</h1>
+<p>7年深耕 · 官方认证 · 永久保底 · 全职兼职均可</p>
+
+<!-- 顶部提示语 -->
+<div class="tip">
+点击卡片可展开查看详细内容<br>
+Klik kad untuk lihat maklumat lanjut<br>
+Click the card to expand and view details
+</div>
+
+</div>
+</div>
+
+<div class="apply-wrap">
+<a href="https://wa.me/601161067376" class="apply-btn">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174879.png" alt="WA">
+WhatsApp
+</a>
+</div>
+
+<div class="container">
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>🌟 平台实力与规模</h2>
+</div>
+<div class="accordion-body">
+<p>A传媒是柔佛州规模领先、口碑稳定的TikTok专业直播公会，拥有TikTok官方认证资质，政策长期稳定，主播可安心长期发展。公司深耕7年，业务覆盖中、马、新三地，拥有成熟直播体系、官方流量扶持与绿色通道。</p>
+<p class="en">A Media is a leading and trusted TikTok live agency in Johor with official certification and stable long-term policies. With 7 years of experience, we cover CN, MY, SG, with official traffic support and fast-track channel.</p>
+<p class="ms">A Media ialah agensi siaran langsung TikTok terkemuka di Johor yang diiktiraf rasmi dengan dasar jangka panjang yang stabil. Dengan 7 tahun pengalaman, kami meliputi CN, MY, SG dengan sokongan trafik rasmi dan laluan istimewa.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>🎤 主播孵化与培训支持</h2>
+</div>
+<div class="accordion-body">
+<p>无论零基础、无经验、无才艺，我们都能为你定制专属成长路线。培训包含直播流程、互动话术、PK玩法、粉丝维护、形象打造等内容。全职兼职均可，时间自由，学生、上班族、家庭主妇都能轻松加入。</p>
+<p class="en">No experience, no skills, no talent needed — we provide a personalized growth plan. Training includes live process, interaction, PK, fan management and personal branding. Full or part time, flexible hours — students, workers, housewives are all welcome.</p>
+<p class="ms">Tiada pengalaman, tiada kemahiran, tiada bakat — kami sediakan pelan pertumbuhan peribadi. Latihan termasuk proses langsung, interaksi, PK, pengurusan peminat dan jenama peribadi. Sepenuh atau part time, masa fleksibel — pelajar, pekerja, suri rumah semuanya dialu-alukan.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>📚 专业指导与基础培训</h2>
+</div>
+<div class="accordion-body">
+<p>直播间搭建：灯光、美颜、妆造、发型、服装全方位指导；话术培训：开场、互动、拉票、维护大哥、数据复盘全流程；人设定位：帮你找到最适合的风格，轻松打造个人特色；短视频扶持：拍摄+文案策划，优质主播可获得流量奖励。</p>
+<p class="en">Full guidance on live room setup including lighting, filters, makeup, hairstyle and outfit. Script training covers opening, interaction, PK support, fan retention and data analysis. We help you find your best style and build unique personal character. Short video support includes shooting and copy planning with traffic rewards for top creators.</p>
+<p class="ms">Bimbingan penuh mengenai persediaan bilik langsung termasuk pencahayaan, penapis, solekan, gaya rambut dan pakaian. Latihan skrip merangkumi pembukaan, interaksi, sokongan PK, pengekalan peminat dan analisis data. Kami bantu anda cari gaya terbaik dan bina watak peribadi yang unik. Sokongan video pendek termasuk penggambaran dan perancangan dengan hadiah trafik untuk pencipta terbaik.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>👥 1对1运营服务优势</h2>
+</div>
+<div class="accordion-body">
+<p>每位主播配备专属运营，全程在线指导，开播协助、下播复盘。运营熟悉马来西亚本地流量规则，快速提升曝光与人气。支持中、英、马三语沟通，团队氛围轻松，无强制压力。</p>
+<p class="en">Each creator gets a dedicated agent with full online guidance, live assistance and broadcast analysis. Our agents understand local Malaysian traffic rules to quickly increase exposure and popularity. CN, EN, MY languages are supported with a relaxed team atmosphere and no mandatory pressure.</p>
+<p class="ms">Setiap pencipta mendapat ejen khusus dengan bimbingan dalam talian penuh, bantuan langsung dan analisis siaran. Ejen kami memahami peraturan trafik tempatan Malaysia untuk meningkatkan pendedahan dan populariti dengan cepat. Bahasa CN, EN, MY disokong dengan suasana pasukan yang santai dan tiada tekanan wajib.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>💰 收益模式与真实收入</h2>
+</div>
+<div class="accordion-body">
+<p>高比例分成，收益透明，每月准时结算，支持马币发放。稳定开播主播月收入普遍在1500~4000马币，优秀者可达6000+。平台提供真实保底政策，多重收入渠道，上不封顶。</p>
+<p class="en">High commission, transparent income, monthly on-time settlement and payout in MYR. Regular broadcasters earn 1500~4000 MYR monthly, outstanding ones can reach 6000+. The platform provides a genuine guarantee policy with multiple income channels and unlimited earnings.</p>
+<p class="ms">Komisen tinggi, pendapatan telus, penyelesaian tepat waktu bulanan dan pembayaran dalam MYR. Pencipta konsisten menjana 1500~4000 MYR sebulan, yang cemerlang boleh mencapai 6000+. Platform menyediakan dasar jaminan sebenar dengan pelbagai saluran pendapatan dan hasil tidak terhad.</p>
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">
+<h2>📌 制度说明 & 常见问题</h2>
+</div>
+<div class="accordion-body">
+<p>主播参与保底需要试播3天，每天≥3小时且每日PK≥3次；保底等级根据形象、表达、互动、态度综合评估；保底永久有效，完成时长即可持续享受；保底为收入兜底，不足部分平台补足，超过按实际结算；全程零费用、零押金、零套路。</p>
+<p class="en">To join the income guarantee, creators need a 3-day trial with at least 3 hours per day and 3 PKs per day. The guarantee level is based on comprehensive assessment of appearance, expression, interaction and attitude. The guarantee is permanent as long as hours are completed. It provides minimum income protection where the platform tops up any shortfall. The whole process is 100% free with no deposit and no tricks.</p>
+<p class="ms">Untuk menyertai jaminan pendapatan, pencipta memerlukan percubaan 3 hari dengan sekurang-kurangnya 3 jam sehari dan 3 PK sehari. Tahap jaminan adalah berdasarkan penilaian menyeluruh penampilan, pertuturan, interaksi dan sikap. Jaminan adalah kekal selamanya selagi tempoh dipenuhi. Ia menyediakan perlindungan pendapatan minimum di mana platform menambah sebarang kekurangan. Keseluruhan proses adalah 100% percuma tanpa deposit dan tiada penipuan.</p>
+</div>
+</div>
+
+</div>
+
+<div class="bottom">
+A传媒 © 2026 柔佛州专业主播孵化平台<br>
+不坑主播 · 长期稳定 · 陪伴成长
+</div>
+
+<script>
+// 卡片展开收起
+document.querySelectorAll('.accordion-header').forEach(header => {
+header.addEventListener('click', () => {
+const acc = header.parentElement;
+acc.classList.toggle('active');
+});
+});
+
+// 金币动画
+function burst(el) {
+const p = document.getElementById('particle');
+const rect = el.getBoundingClientRect();
+const x = rect.left + rect.width/2;
+const y = rect.top + rect.height/2;
+
+for(let i=0;i<18;i++) {
+const coin = document.createElement('div');
+const ang = (Math.PI*2*i)/18;
+const dist = 60 + Math.random()*40;
+const dx = Math.cos(ang)*dist;
+const dy = Math.sin(ang)*dist;
+
+coin.style.cssText = `
+position:absolute;left:${x}px;top:${y}px;
+width:8px;height:8px;background:gold;border-radius:50%;opacity:0;
+animation:particle 0.9s ease-out forwards;--x:${dx}px;--y:${dy}px;
+`;
+p.appendChild(coin);
+setTimeout(()=>coin.remove(),1000);
+}
+}
+
+document.querySelectorAll('.accordion-header').forEach(h => {
+h.addEventListener('click', () => burst(h));
+});
+</script>
+</body>
+</html>
